@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookFinder - Search Books</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 BookFinder</h1>
+            <p class="tagline">Discover your next great read</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-controls">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search by title, author, or keyword...">
+                <select id="filterSelect" class="filter-select">
+                    <option value="all">All Books</option>
+                    <option value="title">By Title</option>
+                    <option value="author">By Author</option>
+                </select>
+                <button id="searchBtn" class="btn btn-primary">Search</button>
+                <button id="addBookBtn" class="btn btn-secondary">Add Book</button>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalBooks">0</div>
+                    <div class="stat-label">Total Books</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="searchResults">0</div>
+                    <div class="stat-label">Search Results</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 15px; color: white;">Loading books...</p>
+        </div>
+
+        <div id="booksContainer"></div>
+    </div>
+
+    <div id="addBookModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-btn" id="closeModal">&times;</span>
+                <h2 class="modal-title" id="modalTitle">Add New Book</h2>
+            </div>
+            <form id="bookForm">
+                <input type="hidden" id="bookId">
+                <div class="form-group">
+                    <label class="form-label">Title *</label>
+                    <input type="text" id="titleInput" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Author *</label>
+                    <input type="text" id="authorInput" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Year *</label>
+                    <input type="number" id="yearInput" class="form-input" min="1000" max="2024" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="descriptionInput" class="form-input"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success">Save Book</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
